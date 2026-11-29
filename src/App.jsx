@@ -1031,7 +1031,10 @@ function WhatsAppButton() {
 }
 
 export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const [currentLocation, setCurrentLocation] = useState(
+    () => `${window.location.pathname}${window.location.search}${window.location.hash}`,
+  );
+  const path = currentLocation.split(/[?#]/, 1)[0].replace(/\/+$/, "").toLowerCase() || "/";
   const activePage = path === "/about"
     ? "about"
     : path === "/services"
@@ -1039,6 +1042,43 @@ export default function App() {
       : path === "/contact"
         ? "contact"
         : "home";
+
+  const handleInternalNavigation = (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !(event.target instanceof Element)
+    ) {
+      return;
+    }
+
+    const link = event.target.closest("a");
+    if (!link || link.target || link.hasAttribute("download")) return;
+
+    const destination = new URL(link.href, window.location.href);
+    if (destination.origin !== window.location.origin) return;
+
+    const nextLocation = `${destination.pathname}${destination.search}${destination.hash}`;
+    if (nextLocation === currentLocation) return;
+
+    event.preventDefault();
+    window.history.pushState({}, "", nextLocation);
+    setCurrentLocation(nextLocation);
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentLocation(
+        `${window.location.pathname}${window.location.search}${window.location.hash}`,
+      );
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   useEffect(() => {
     const titles = {
@@ -1049,15 +1089,20 @@ export default function App() {
     };
     document.title = titles[activePage];
 
-    const anchor = window.location.hash.slice(1);
-    if (anchor) {
-      const target = document.getElementById(anchor);
-      if (target) target.scrollIntoView();
-    }
-  }, [activePage]);
+    const hashIndex = currentLocation.indexOf("#");
+    const anchor = hashIndex < 0 ? "" : decodeURIComponent(currentLocation.slice(hashIndex + 1));
+    const frame = window.requestAnimationFrame(() => {
+      if (anchor) {
+        document.getElementById(anchor)?.scrollIntoView();
+      } else {
+        window.scrollTo({ top: 0 });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activePage, currentLocation]);
 
   return (
-    <>
+    <div onClick={handleInternalNavigation}>
       <Header activePage={activePage} />
       <main className={`${activePage}-page`}>
         {activePage === "about" ? (
@@ -1079,6 +1124,6 @@ export default function App() {
       </main>
       <Footer activePage={activePage} />
       <WhatsAppButton />
-    </>
+    </div>
   );
 }
