@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -11,8 +11,11 @@ import {
   Headphones,
   HeartPulse,
   Layers3,
+  Mail,
+  MapPin,
   Menu,
   Network,
+  Phone,
   ShieldCheck,
   Users,
   X,
@@ -21,7 +24,7 @@ import {
 const services = [
   {
     title: "Business Email & Workspace",
-    graphTitle: "Email & Workspace",
+    graphTitle: "Business Email & Workspace",
     short: "Microsoft 365 · Google Workspace",
     description:
       "Set up and manage professional business email, Microsoft 365, Google Workspace and Zoho Workplace.",
@@ -29,7 +32,7 @@ const services = [
   },
   {
     title: "Cloud Servers, Hosting & Backup",
-    graphTitle: "Cloud & Backup",
+    graphTitle: "Cloud Servers, Hosting & Backup",
     short: "Azure · AWS · Tally on Cloud",
     description:
       "Move your business applications and infrastructure to the cloud with hosting, backup and cost management solutions.",
@@ -37,7 +40,7 @@ const services = [
   },
   {
     title: "Network, Wi-Fi & Firewall",
-    graphTitle: "Network & Wi-Fi",
+    graphTitle: "Network, Wi-Fi & Firewall",
     short: "Office & plant connectivity",
     description:
       "Build secure and reliable connectivity across your offices, plants, branches and remote teams.",
@@ -45,7 +48,7 @@ const services = [
   },
   {
     title: "Cybersecurity & Data Protection",
-    graphTitle: "Cybersecurity",
+    graphTitle: "Cybersecurity & Data Protection",
     short: "Endpoint · Email · Recovery",
     description:
       "Protect your business systems, information and users with practical security and data protection solutions.",
@@ -53,7 +56,7 @@ const services = [
   },
   {
     title: "Managed IT Support & AMC",
-    graphTitle: "IT Support & AMC",
+    graphTitle: "Managed IT Support & AMC",
     short: "Helpdesk · On-site · Monitoring",
     description:
       "Keep your technology running smoothly with ongoing IT support, monitoring, maintenance and annual maintenance contracts.",
@@ -105,6 +108,130 @@ const industries = [
   { title: "Growing Offices (10–200 people)", icon: Users },
 ];
 
+const aboutPrinciples = [
+  {
+    title: "Understand Before Recommending",
+    description:
+      "We begin by understanding your business operations, existing IT setup, challenges and future requirements.",
+  },
+  {
+    title: "Recommend Without Brand Bias",
+    description:
+      "Our recommendations are driven by your requirements. We focus on the right solution rather than promoting a particular brand or vendor.",
+  },
+  {
+    title: "Keep Things Transparent",
+    description:
+      "We provide clear proposals, defined scopes and quotations in plain Indian rupees, helping you understand what you're investing in.",
+  },
+  {
+    title: "Take Care of Implementation",
+    description:
+      "When a solution requires hardware, software licences or infrastructure components, we source what's needed and bring everything together as part of one project quotation.",
+  },
+  {
+    title: "Stay Involved Beyond Setup",
+    description:
+      "Our work doesn't end with implementation. Through ongoing support, monitoring and maintenance, we help keep your business technology running reliably.",
+  },
+];
+
+const serviceDetails = [
+  {
+    id: "business-email-workspace",
+    title: "01. Business Email & Workspace",
+    tagline: "Give Your Team the Right Tools to Work Better.",
+    introduction: [
+      "Professional communication and collaboration begin with the right business workspace.",
+      "We help businesses set up, migrate and manage their email and workplace applications, making it easier for teams to communicate, collaborate and stay organised.",
+    ],
+    offers: [
+      ["Microsoft 365 Setup", "Business email, applications and collaboration tools configured around your organisation's requirements."],
+      ["Google Workspace Setup", "Professional email and workplace collaboration through Google's business productivity platform."],
+      ["Zoho Workplace Setup", "Business email and productivity tools tailored to your team's needs."],
+      ["Company Domain Email", "Professional email addresses using your business domain."],
+      ["Email Migration", "Moving existing business email accounts and services to your chosen platform."],
+      ["Licence Management", "Assistance with licence selection, allocation, renewals and ongoing management."],
+      ["Staff Training", "Helping your employees understand and use their workplace tools effectively."],
+    ],
+    goal: "A properly configured business workspace that keeps your team connected and productive.",
+    cta: "DISCUSS YOUR WORKSPACE REQUIREMENTS",
+  },
+  {
+    id: "cloud-servers-hosting-backup",
+    title: "02. Cloud Servers, Hosting & Backup",
+    tagline: "Move Your Business Infrastructure to the Cloud.",
+    introduction: [
+      "As businesses grow, managing on-premise servers and infrastructure can become increasingly demanding.",
+      "We help businesses plan and move suitable workloads to cloud environments, making their IT infrastructure easier to access, manage and scale.",
+    ],
+    offers: [
+      ["Cloud Server Deployment", "Setting up business cloud servers on Microsoft Azure and Amazon Web Services (AWS)."],
+      ["Tally & ERP Cloud Migration", "Moving suitable Tally, ERP and business applications to cloud infrastructure."],
+      ["File Server Migration", "Moving business file servers and storage environments to the cloud."],
+      ["Cloud Hosting", "Hosting solutions for business applications and infrastructure requirements."],
+      ["Cloud Backup", "Implementing cloud-based backup solutions to protect important business information."],
+      ["Cloud Cost Reviews", "Reviewing cloud usage and expenses to identify opportunities for better cost management."],
+    ],
+    goal: "A cloud environment that supports your business operations while giving you greater flexibility and control over infrastructure costs.",
+    cta: "DISCUSS YOUR CLOUD REQUIREMENTS",
+  },
+  {
+    id: "network-wifi-firewall",
+    title: "03. Network, Wi-Fi & Firewall",
+    tagline: "Build a Business Network You Can Depend On.",
+    introduction: [
+      "Reliable connectivity is essential for everyday business operations. From office workstations to production environments and branch locations, your network needs to be designed around how your organisation works.",
+      "We help businesses establish and manage secure, reliable network infrastructure.",
+    ],
+    offers: [
+      ["Office & Plant Network Design", "Planning network infrastructure for offices, manufacturing facilities and business locations."],
+      ["Business Wi-Fi", "Setting up wireless networks to support employees, devices and daily operations."],
+      ["Firewall Setup", "Configuring business firewalls to help protect your network and manage incoming and outgoing traffic."],
+      ["VPN Configuration", "Establishing secure connectivity for branch offices and remote employees."],
+      ["Structured Cabling", "Planning and implementing structured network cabling for organised and reliable connectivity."],
+    ],
+    goal: "A well-designed network environment that keeps your business locations, systems and teams connected.",
+    cta: "DISCUSS YOUR NETWORK REQUIREMENTS",
+  },
+  {
+    id: "cybersecurity-data-protection",
+    title: "04. Cybersecurity & Data Protection",
+    tagline: "Protect Your Business. Secure What Matters.",
+    introduction: [
+      "Business information, systems and digital operations need protection from constantly evolving security threats.",
+      "We help businesses implement practical cybersecurity and data protection measures to strengthen their IT environments and reduce exposure to common risks.",
+    ],
+    offers: [
+      ["Endpoint Protection", "Security solutions for business computers, laptops and other endpoint devices."],
+      ["Email Security", "Protection measures to help identify and prevent email-based threats, phishing and malicious attachments."],
+      ["Backup & Disaster Recovery", "Backup planning and recovery solutions to help businesses protect critical information and prepare for disruptions."],
+      ["Access Control", "Managing access to business systems, information and resources based on organisational requirements."],
+      ["Staff Awareness Sessions", "Helping employees recognise common cybersecurity threats and follow safer technology practices."],
+    ],
+    goal: "A more secure business IT environment with better protection for your systems, people and critical information.",
+    cta: "DISCUSS YOUR SECURITY REQUIREMENTS",
+  },
+  {
+    id: "managed-it-support-amc",
+    title: "05. Managed IT Support & AMC",
+    tagline: "Reliable IT Support, Without the Everyday Hassle.",
+    introduction: [
+      "Keeping business technology running smoothly requires more than occasional troubleshooting. Systems need attention, issues need timely resolution and businesses need visibility into their IT environment.",
+      "AmirashX provides ongoing IT support and Annual Maintenance Contracts to help businesses manage their day-to-day technology requirements.",
+    ],
+    offers: [
+      ["Annual Maintenance Contracts (AMC)", "Ongoing IT maintenance and support arrangements based on your business requirements."],
+      ["Helpdesk Support", "A point of contact for employees facing everyday IT issues and technical difficulties."],
+      ["On-Site Visits", "Technical assistance at your business premises when required."],
+      ["IT Monitoring", "Monitoring of relevant IT systems and infrastructure to help identify potential issues."],
+      ["Monthly Reports", "Regular visibility into IT support activities, reported issues and the status of your IT environment."],
+    ],
+    goal: "More organised IT operations, dependable technical assistance and better visibility into your business technology.",
+    cta: "DISCUSS YOUR IT SUPPORT REQUIREMENTS",
+  },
+];
+
 function ArrowLink({ children, href, light = false }) {
   return (
     <a className={`arrow-link${light ? " arrow-link-light" : ""}`} href={href}>
@@ -118,33 +245,50 @@ function Eyebrow({ children, light = false }) {
   return <p className={`eyebrow${light ? " eyebrow-light" : ""}`}>{children}</p>;
 }
 
-function Header() {
+function Header({ activePage = "home" }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const contactHref = activePage === "home"
+    ? "#contact"
+    : activePage === "contact"
+      ? "#contact-details"
+      : "/contact";
   const links = [
-    ["Home", "#home"],
-    ["Services", "#services"],
-    ["About Us", "#about"],
-    ["Blogs", "#approach"],
-    ["Contact", "#contact"],
+    { label: "Home", href: activePage === "home" ? "#home" : "/", page: "home" },
+    { label: "Services", href: "/services", page: "services" },
+    { label: "About Us", href: "/about", page: "about" },
+    { label: "Contact Us", href: contactHref, page: "contact" },
   ];
 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#home" aria-label="AmirashX home">
-          <img src="/logo-full.png" alt="AmirashX — IT Solutions you can count on" />
+        <a className="brand" href={activePage === "home" ? "#home" : "/"} aria-label="AmirashX home">
+          <img src="/logo-icon.png" alt="" />
+          <span className="brand-copy">
+            <strong>AmirashX</strong>
+            <small>Technology partner you can rely on!</small>
+          </span>
         </a>
         <nav className={`main-nav${menuOpen ? " main-nav-open" : ""}`} aria-label="Primary">
-          {links.map(([label, href]) => (
-            <a key={label} href={href} onClick={() => setMenuOpen(false)}>
+          {links.map(({ label, href, page }) => (
+            <a
+              key={label}
+              href={href}
+              aria-current={page === activePage ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
               {label}
             </a>
           ))}
-          <a className="mobile-nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>
+          <a
+            className="mobile-nav-cta"
+            href={contactHref}
+            onClick={() => setMenuOpen(false)}
+          >
             Talk to Experts <ArrowUpRight size={14} />
           </a>
         </nav>
-        <a className="header-cta" href="#contact">
+        <a className="header-cta" href={contactHref}>
           Talk to Experts <ArrowUpRight size={14} />
         </a>
         <button
@@ -167,8 +311,8 @@ function StackPreview() {
   return (
     <div className="stack-preview">
       <div className="stack-heading">
-        <Eyebrow light>One connected business</Eyebrow>
-        <h2>Five layers. One connected system.</h2>
+        <Eyebrow light>The AmirashX Stack</Eyebrow>
+        <h2>Five Layers. One Point of IT Contact for You!</h2>
       </div>
       <div className="ecosystem-canvas">
         <svg
@@ -239,8 +383,8 @@ function StackPreview() {
       <p className="active-layer">
         <span /> Layer 0{active + 1} — {services[active].title}
       </p>
-      <a className="stack-more" href="#services">
-        Explore the full stack <ArrowRight size={13} />
+      <a className="stack-more" href="/services">
+        Explore All Services <ArrowRight size={13} />
       </a>
     </div>
   );
@@ -251,18 +395,23 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-inner">
         <div className="hero-copy">
+          <p className="hero-tagline">Technology partner you can rely on!</p>
           <Eyebrow light>Business IT Solutions | Vadodara & Gujarat</Eyebrow>
           <h1>
-            Technology that
-            <span>keeps your business moving.</span>
+            Your Business IT:
+            <span>Planned, Secured</span>
+            &amp; Supported.
           </h1>
           <p>
             From cloud infrastructure and business email to network security and ongoing IT
             support, AmirashX helps growing businesses build and manage reliable technology
-            environments. One point of contact for the technology your business depends on.
+            environments.
+          </p>
+          <p className="hero-supporting-copy">
+            One point of contact for the technology your business depends on.
           </p>
           <div className="hero-actions">
-            <a className="button button-orange" href="#services">
+            <a className="button button-orange" href="/services">
               Explore Our Services <ArrowRight size={16} />
             </a>
             <a className="button button-outline" href="#contact">
@@ -307,7 +456,7 @@ function Services() {
           ))}
         </div>
         <div className="services-more">
-          <a className="button button-subtle" href="#contact">
+          <a className="button button-subtle" href="/services">
             Explore All Services <ArrowRight size={15} />
           </a>
         </div>
@@ -397,7 +546,7 @@ function About() {
             shapes how we approach technology: understand the business first, recommend
             thoughtfully and take responsibility for getting things right.
           </p>
-          <ArrowLink href="#contact">Get to Know Us</ArrowLink>
+          <ArrowLink href="/about">Get to Know Us</ArrowLink>
         </div>
       </div>
     </section>
@@ -410,7 +559,7 @@ function Contact() {
       <div className="contact-orbit contact-orbit-one" aria-hidden="true" />
       <div className="contact-orbit contact-orbit-two" aria-hidden="true" />
       <div className="contact-content">
-        <Eyebrow light>Let's Talk</Eyebrow>
+        <Eyebrow light>IT problem? Contact Us!</Eyebrow>
         <h2>Let's Get Your Business IT Right!</h2>
         <p>
           Whether you're setting up a new IT environment, moving to the cloud, strengthening
@@ -426,41 +575,438 @@ function Contact() {
   );
 }
 
-function Footer() {
+function PageHero({ eyebrow, title, paragraphs, actions = [] }) {
+  return (
+    <section className="page-hero">
+      <div className="section-wrap">
+        {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
+        <h1>{title}</h1>
+        <div className="page-hero-copy">
+          {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+        {actions.length > 0 && (
+          <div className="page-hero-actions">
+            {actions.map(({ label, href }, index) => (
+              <a
+                className={`button ${index === 0 ? "button-orange" : "button-outline"}`}
+                href={href}
+                key={label}
+              >
+                {label}
+                {index === 0
+                  ? <ArrowRight size={16} aria-hidden="true" />
+                  : <ArrowUpRight size={15} aria-hidden="true" />}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function DocumentCTA({ title, paragraphs, buttonText }) {
+  return (
+    <section className="contact">
+      <div className="contact-orbit contact-orbit-one" aria-hidden="true" />
+      <div className="contact-orbit contact-orbit-two" aria-hidden="true" />
+      <div className="contact-content">
+        <h2>{title}</h2>
+        {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <a className="button button-orange" href="/contact">
+          {buttonText} <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+      <ArrowDownRight className="contact-mark" size={70} strokeWidth={0.75} aria-hidden="true" />
+    </section>
+  );
+}
+
+function AboutPage() {
+  const coreServices = services.map(({ title }) => title);
+  const audiences = [
+    "Hospitals and healthcare facilities",
+    "Schools and educational institutions",
+    "CA firms and professional offices",
+    "Trading and distribution companies",
+    "Growing offices with teams of 10–200 people",
+  ];
+
+  return (
+    <>
+      <PageHero
+        title="Business Technology, Built Around Your Needs"
+        paragraphs={[
+          "Every business depends on technology. But getting the right systems in place, keeping them secure and ensuring everything works together takes the right approach.",
+          "At AmirashX, we help businesses plan, implement, secure and manage their IT environments through practical technology solutions and dependable ongoing support.",
+          "Based in Vadodara, we work with businesses and institutions across Gujarat to make technology simpler, more reliable and easier to manage.",
+        ]}
+      />
+      <section className="document-section section-pale" id="who-we-are">
+        <div className="section-wrap">
+          <Eyebrow>Get to Know Us</Eyebrow>
+          <h2>More Than IT Services. A Better Way to Manage Technology.</h2>
+          <div className="document-copy">
+            <p>
+              AmirashX is a B2B IT solutions company focused on helping growing businesses
+              build and maintain reliable technology environments.
+            </p>
+            <p>
+              We understand that IT requirements go beyond purchasing computers or installing
+              software. Businesses need systems that communicate with each other, networks
+              that stay reliable, data that remains protected and technical support they can
+              count on.
+            </p>
+            <p>That's where we come in.</p>
+            <p>
+              Through our five core service areas, collectively known as <strong>The AmirashX
+              Stack</strong>, we bring together the essential elements of business IT:
+            </p>
+          </div>
+          <ul className="core-service-list">
+            {coreServices.map((title) => <li key={title}>{title}</li>)}
+          </ul>
+          <p className="document-copy">
+            Rather than treating these as disconnected services, we look at how they work
+            together to support your business operations.
+          </p>
+        </div>
+      </section>
+      <section className="about about-story section-white">
+        <div className="section-wrap about-inner">
+          <div className="about-copy">
+            <Eyebrow>The Story Behind AmirashX</Eyebrow>
+            <h2>From Enterprise Experience to Building Something of My Own!</h2>
+            <p>
+              My professional journey has given me the opportunity to work across technology
+              distribution, enterprise sales and business operations.
+            </p>
+            <p>
+              Over 8 years of experience with Fortune 500 companies helped me understand how
+              businesses evaluate technology, make purchasing decisions and manage their
+              operational requirements.
+            </p>
+            <p>
+              At <strong>Ingram Micro</strong>, I managed a $50 million distribution portfolio
+              across more than 2,000 channel partners, working with technology brands such as
+              HP, Canon, Logitech and Targus.
+            </p>
+            <p>
+              At <strong>American Express</strong>, I gained experience in B2B enterprise
+              sales, developing a deeper understanding of business requirements and enterprise
+              relationships.
+            </p>
+            <p>
+              These experiences gave me valuable exposure to the business side of technology,
+              from understanding complex requirements to navigating technology choices and
+              commercial decisions.
+            </p>
+            <p>They also shaped the thinking behind AmirashX.</p>
+            <p>
+              I wanted to build a company that approaches business IT differently: one that
+              starts by understanding the business, recommends technology based on actual
+              requirements and takes responsibility beyond the initial purchase or
+              implementation.
+            </p>
+            <p>That's what AmirashX aims to be.</p>
+            <p>
+              Not just another IT vendor, but a dependable point of contact for businesses
+              looking to plan, manage and strengthen their technology environments.
+            </p>
+            <p><strong>The goal is simple: make business technology easier to understand, implement and manage.</strong></p>
+            <p className="founder-signature"><strong>Kaushal Parikh</strong><span>Founder</span></p>
+          </div>
+          <div className="about-visual">
+            <img
+              src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1100&q=85"
+              alt="Enterprise IT leadership strategy session"
+            />
+            <div className="experience-badge">
+              <strong>8+ Years</strong>
+              <span>Fortune 500 Experience</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="document-section section-pale">
+        <div className="section-wrap">
+          <Eyebrow>How We Think</Eyebrow>
+          <h2>Technology Recommendations Should Start With Your Business.</h2>
+          <div className="document-copy">
+            <p>We believe good IT decisions begin with understanding, not selling.</p>
+            <p>
+              Every organisation has different requirements, existing systems and budgets.
+              Our approach is built around finding solutions that make sense for the business,
+              rather than pushing products or predefined packages.
+            </p>
+          </div>
+          <div className="principle-grid">
+            {aboutPrinciples.map(({ title, description }, index) => (
+              <article className="principle-card" key={title}>
+                <span>0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="industries industries-page">
+        <div className="section-wrap industries-inner">
+          <div className="industries-copy">
+            <Eyebrow light>Our Focus</Eyebrow>
+            <h2>Supporting Businesses at Every Stage of Growth.</h2>
+            <p>
+              We work with growing businesses and institutions across Vadodara and Gujarat,
+              with a particular understanding of the technology requirements of manufacturing
+              and engineering organisations.
+            </p>
+            <p>Our approach also supports:</p>
+            <ul className="audience-list">
+              {audiences.map((audience) => <li key={audience}>{audience}</li>)}
+            </ul>
+            <p>
+              Whether you're establishing your IT infrastructure for the first time or
+              improving an existing environment, we focus on solutions that support the way
+              your organisation works.
+            </p>
+          </div>
+        </div>
+      </section>
+      <DocumentCTA
+        title="Let's Build an IT Environment Your Business Can Rely On."
+        paragraphs={[
+          "Good technology should make business operations easier, not more complicated.",
+          "Tell us what your business needs. We'll help you understand the options, identify the right solutions and plan the next steps.",
+        ]}
+        buttonText="Get in Touch"
+      />
+    </>
+  );
+}
+
+function ContactPage() {
+  const contactOptions = [
+    { label: "Email", value: "hello@amirashx.com", href: "mailto:hello@amirashx.com", icon: Mail },
+    { label: "Phone", value: "+91-7738856746", href: "tel:+917738856746", icon: Phone },
+    { label: "Location", value: "Vadodara, Gujarat", icon: MapPin },
+  ];
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Contact Us"
+        title="Let's Get Your Business IT Right!"
+        paragraphs={[
+          "Whether you're setting up a new IT environment, moving to the cloud, strengthening security or looking for dependable ongoing support, let's discuss what your business needs.",
+        ]}
+        actions={[
+          { label: "Email Us", href: "mailto:hello@amirashx.com" },
+          { label: "Call Us", href: "tel:+917738856746" },
+        ]}
+      />
+      <section className="document-section section-pale" id="contact-details">
+        <div className="section-wrap">
+          <Eyebrow>Get in Touch</Eyebrow>
+          <h2>Contact AmirashX</h2>
+          <div className="contact-details-grid">
+            {contactOptions.map(({ label, value, href, icon: Icon }) => {
+              const content = (
+                <>
+                  <span className="contact-details-icon"><Icon size={21} aria-hidden="true" /></span>
+                  <span className="contact-details-copy">
+                    <span>{label}</span>
+                    <strong>{value}</strong>
+                  </span>
+                  {href && <ArrowUpRight size={17} aria-hidden="true" />}
+                </>
+              );
+
+              return href ? (
+                <a className="contact-details-card" href={href} key={label}>
+                  {content}
+                </a>
+              ) : (
+                <div className="contact-details-card" key={label}>
+                  {content}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ServicesPage() {
+  const approachSteps = [
+    "Understand your business requirements.",
+    "Recommend suitable technologies and solutions.",
+    "Provide clear proposals and quotations in Indian rupees.",
+    "Coordinate sourcing and implementation.",
+    "Support your IT environment as your requirements evolve.",
+  ];
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Our Services"
+        title="Complete IT Solutions for Growing Businesses."
+        paragraphs={[
+          "From setting up business email and cloud infrastructure to securing networks and managing everyday IT operations, AmirashX brings together the essential technology services your business needs.",
+          "We plan, implement, secure and support your IT environment through one coordinated approach, tailored to the way your business operates.",
+        ]}
+        actions={[
+          { label: "Explore Our Services", href: "#service-areas" },
+          { label: "Get in Touch", href: "/contact" },
+        ]}
+      />
+      <section className="document-section section-white">
+        <div className="section-wrap">
+          <Eyebrow>Our Approach to Business IT</Eyebrow>
+          <h2>The AmirashX Stack</h2>
+          <h3 className="document-subheading">Five Layers. One Point of Contact for Your IT.</h3>
+          <div className="document-copy">
+            <p>Business technology works best when everything works together.</p>
+            <p>
+              Your email systems, cloud infrastructure, office networks, cybersecurity and
+              ongoing IT support are all connected. Managing them separately can create
+              unnecessary complexity and gaps in your technology environment.
+            </p>
+            <p>At AmirashX, we bring these essential areas together under one approach: The AmirashX Stack.</p>
+            <p>
+              Whether you need help with one specific requirement or want to build a complete
+              IT environment, we help you identify, implement and manage the right solutions.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="service-details section-pale" id="service-areas">
+        <div className="section-wrap">
+          <Eyebrow>Our Five Service Areas</Eyebrow>
+          {serviceDetails.map((service) => (
+            <article
+              className="service-detail"
+              id={`service-${service.id}`}
+              key={service.id}
+            >
+              <div className="service-detail-heading">
+                <h2>{service.title}</h2>
+                <h3>{service.tagline}</h3>
+              </div>
+              <div className="service-detail-content">
+                {service.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                <h4>What We Offer:</h4>
+                <ul className="service-offers">
+                  {service.offers.map(([title, description]) => (
+                    <li key={title}><strong>{title}:</strong> {description}</li>
+                  ))}
+                </ul>
+                <p className="service-goal"><strong>The Goal:</strong> {service.goal}</p>
+                <a className="button button-subtle" href="/contact">
+                  {service.cta} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="document-section section-white">
+        <div className="section-wrap document-copy">
+          <Eyebrow>Why the Stack Matters</Eyebrow>
+          <h2>Your IT Requirements Are Connected. Your IT Support Should Be Too.</h2>
+          <p>
+            A business setting up a new office may need professional email, cloud servers,
+            network infrastructure, cybersecurity and ongoing IT maintenance.
+          </p>
+          <p>
+            Managing each requirement separately can lead to disconnected systems,
+            unnecessary complexity and unclear responsibility.
+          </p>
+          <p>The AmirashX Stack brings these five areas together under one coordinated approach.</p>
+          <p>
+            You can engage us for an individual requirement or bring multiple IT requirements
+            together into a broader solution.
+          </p>
+          <p>
+            Either way, you have one point of contact to help understand your needs, coordinate
+            the work and support your technology environment.
+          </p>
+        </div>
+      </section>
+      <section className="document-section section-pale">
+        <div className="section-wrap document-copy">
+          <Eyebrow>Not Just Products. Complete Solutions.</Eyebrow>
+          <h2>The Right Technology, Without the Unnecessary Complexity</h2>
+          <p>AmirashX is a solutions and services company, not a hardware shop.</p>
+          <p>We don't push products or recommend technology simply because a particular brand is available.</p>
+          <p>
+            We first understand your requirements and then identify the appropriate combination
+            of services, hardware and software needed to address them.
+          </p>
+          <p>
+            When a project requires laptops, firewalls, switches, software licences or other
+            infrastructure components, we source them and include them in one clear project
+            quotation.
+          </p>
+          <p>
+            Our focus remains on the solution, its implementation and the support your business
+            needs beyond the initial setup.
+          </p>
+          <h3 className="document-subheading">Our Approach:</h3>
+          <ol className="solutions-steps">
+            {approachSteps.map((step) => <li key={step}>{step}</li>)}
+          </ol>
+        </div>
+      </section>
+      <DocumentCTA
+        title="Let's Find the Right IT Solutions for Your Business"
+        paragraphs={[
+          "Whether you need a new cloud setup, better network infrastructure, stronger cybersecurity or dependable IT support, we're here to help you make informed technology decisions.",
+          "Tell us about your requirements. Let's work out the right way forward.",
+        ]}
+        buttonText="Get in Touch"
+      />
+    </>
+  );
+}
+
+function Footer({ activePage = "home" }) {
   return (
     <footer className="footer">
       <div className="section-wrap">
         <div className="footer-main">
           <div className="footer-about">
-            <a className="footer-brand" href="#home">
+            <a className="footer-brand" href={activePage === "home" ? "#home" : "/"}>
               <img src="/logo-icon.png" alt="AmirashX shield logo" />
-              <span><strong>AmirashX</strong><small>IT Solutions you can count on!</small></span>
+              <span><strong>AmirashX</strong><small>Technology partner you can rely on!</small></span>
             </a>
-            <p>
-              We plan, implement, secure and support the technology that keeps your business
-              running — one point of contact for the technology your business depends on.
-            </p>
           </div>
           <div className="footer-column">
             <h3>The AmirashX Stack</h3>
             <ul>
-              {services.map(({ title }) => (
-                <li key={title}><a href="#services">{title}<ChevronRight size={13} /></a></li>
+              {services.map(({ title }, index) => (
+                <li key={title}>
+                  <a href={`/services#service-${serviceDetails[index].id}`}>
+                    {title}<ChevronRight size={13} />
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
           <div className="footer-column footer-contact">
-            <h3>Get in Touch</h3>
+            <h3>Contact Us</h3>
             <ul>
               <li><a href="mailto:hello@amirashx.com">hello@amirashx.com</a></li>
-              <li><a href="tel:+917738856746">+91 77388 56746</a></li>
-              <li><span>Vadodara, Gujarat, India</span></li>
+              <li><a href="tel:+917738856746">+91-7738856746</a></li>
+              <li><span>Vadodara, Gujarat</span></li>
             </ul>
           </div>
         </div>
         <div className="footer-bottom">
           <p>© 2026 AmirashX. All rights reserved.</p>
-          <p>Vadodara · Gujarat · India</p>
+          <p>Vadodara · Gujarat</p>
         </div>
       </div>
     </footer>
@@ -485,18 +1031,53 @@ function WhatsAppButton() {
 }
 
 export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const activePage = path === "/about"
+    ? "about"
+    : path === "/services"
+      ? "services"
+      : path === "/contact"
+        ? "contact"
+        : "home";
+
+  useEffect(() => {
+    const titles = {
+      home: "Business IT Solutions in Vadodara & Gujarat | AmirashX",
+      about: "Business Technology, Built Around Your Needs | AmirashX",
+      services: "Complete IT Solutions for Growing Businesses | AmirashX",
+      contact: "Contact AmirashX | Business IT Solutions",
+    };
+    document.title = titles[activePage];
+
+    const anchor = window.location.hash.slice(1);
+    if (anchor) {
+      const target = document.getElementById(anchor);
+      if (target) target.scrollIntoView();
+    }
+  }, [activePage]);
+
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <Services />
-        <Approach />
-        <Industries />
-        <About />
-        <Contact />
+      <Header activePage={activePage} />
+      <main className={`${activePage}-page`}>
+        {activePage === "about" ? (
+          <AboutPage />
+        ) : activePage === "services" ? (
+          <ServicesPage />
+        ) : activePage === "contact" ? (
+          <ContactPage />
+        ) : (
+          <>
+            <Hero />
+            <Services />
+            <Approach />
+            <Industries />
+            <About />
+            <Contact />
+          </>
+        )}
       </main>
-      <Footer />
+      <Footer activePage={activePage} />
       <WhatsAppButton />
     </>
   );
