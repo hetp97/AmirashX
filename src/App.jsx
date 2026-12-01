@@ -11,6 +11,7 @@ import {
   Headphones,
   HeartPulse,
   Layers3,
+  Linkedin,
   Mail,
   MapPin,
   Menu,
@@ -263,11 +264,7 @@ function Header({ activePage = "home" }) {
     <header className="site-header">
       <div className="header-inner">
         <a className="brand" href={activePage === "home" ? "#home" : "/"} aria-label="AmirashX home">
-          <img src="/logo-icon.png" alt="" />
-          <span className="brand-copy">
-            <strong>AmirashX</strong>
-            <small>Technology partner you can rely on!</small>
-          </span>
+          <img src="/logo-full.png" alt="" />
         </a>
         <nav className={`main-nav${menuOpen ? " main-nav-open" : ""}`} aria-label="Primary">
           {links.map(({ label, href, page }) => (
@@ -310,10 +307,6 @@ function StackPreview() {
 
   return (
     <div className="stack-preview">
-      <div className="stack-heading">
-        <Eyebrow light>The AmirashX Stack</Eyebrow>
-        <h2>Five Layers. One Point of IT Contact for You!</h2>
-      </div>
       <div className="ecosystem-canvas">
         <svg
           className="ecosystem-wires"
@@ -431,7 +424,7 @@ function Services() {
       <div className="section-wrap">
         <div className="section-intro services-intro">
           <div>
-            <Eyebrow>The AmirashX Stack</Eyebrow>
+            <Eyebrow><span className="services-stack-highlight">The AmirashX Stack</span></Eyebrow>
             <h2>Five Layers. One Point of IT Contact for You!</h2>
           </div>
           <p>
@@ -631,6 +624,14 @@ function AboutPage() {
     "Trading and distribution companies",
     "Growing offices with teams of 10–200 people",
   ];
+  const onsiteLocations = [
+    "Vadodara",
+    "Halol",
+    "Savli",
+    "Por",
+    "Waghodia",
+    "Nearby GIDC estates",
+  ];
 
   return (
     <>
@@ -673,10 +674,23 @@ function AboutPage() {
         </div>
       </section>
       <section className="about about-story section-white">
-        <div className="section-wrap about-inner">
-          <div className="about-copy">
+        <div className="section-wrap about-inner about-story-inner">
+          <div className="about-story-lead">
             <Eyebrow>The Story Behind AmirashX</Eyebrow>
             <h2>From Enterprise Experience to Building Something of My Own!</h2>
+            <blockquote className="founder-quote">
+              <span className="founder-quote-mark" aria-hidden="true">&ldquo;</span>
+              <p>
+                The goal is simple: make business technology easier to understand, implement
+                and manage.
+              </p>
+              <footer>
+                <strong>Kaushal Parikh</strong>
+                <span>Founder</span>
+              </footer>
+            </blockquote>
+          </div>
+          <div className="about-story-copy">
             <p>
               My professional journey has given me the opportunity to work across technology
               distribution, enterprise sales and business operations.
@@ -713,18 +727,14 @@ function AboutPage() {
               Not just another IT vendor, but a dependable point of contact for businesses
               looking to plan, manage and strengthen their technology environments.
             </p>
-            <p><strong>The goal is simple: make business technology easier to understand, implement and manage.</strong></p>
-            <p className="founder-signature"><strong>Kaushal Parikh</strong><span>Founder</span></p>
-          </div>
-          <div className="about-visual">
-            <img
-              src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1100&q=85"
-              alt="Enterprise IT leadership strategy session"
-            />
-            <div className="experience-badge">
-              <strong>8+ Years</strong>
-              <span>Fortune 500 Experience</span>
+            <div className="founder-signature">
+              <strong>Kaushal Parikh</strong>
+              <span>Founder</span>
             </div>
+            <p className="founder-disclaimer">
+              The brands mentioned above relate to the founder's previous professional
+              experience and do not represent current AmirashX partnerships or affiliations.
+            </p>
           </div>
         </div>
       </section>
@@ -773,6 +783,39 @@ function AboutPage() {
           </div>
         </div>
       </section>
+      <section className="document-section coverage-section section-pale">
+        <div className="section-wrap coverage-layout">
+          <div className="coverage-copy">
+            <Eyebrow>Where We Work</Eyebrow>
+            <h2>On-Site Across Central Gujarat. Remote Across the State.</h2>
+            <p>
+              Our team works on-site with businesses in Vadodara and the industrial areas
+              around it. Email, cloud and security work can be delivered remotely to
+              businesses anywhere in Gujarat.
+            </p>
+          </div>
+          <div className="coverage-card" role="group" aria-label="On-site service area">
+            <Eyebrow>On-Site Service Area</Eyebrow>
+            <ul className="coverage-locations">
+              {onsiteLocations.map((location) => (
+                <li key={location}>
+                  <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{location}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="coverage-remote">
+              <span className="coverage-remote-icon">
+                <Cloud size={16} strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <p>
+                <strong>Remote:</strong> Email, cloud and cybersecurity services for
+                businesses across Gujarat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
       <DocumentCTA
         title="Let's Build an IT Environment Your Business Can Rely On."
         paragraphs={[
@@ -786,11 +829,102 @@ function AboutPage() {
 }
 
 function ContactPage() {
+  const [submissionStatus, setSubmissionStatus] = useState({
+    type: "idle",
+    message: "",
+  });
+  const officeAddress =
+    "SB-3, Suraj Moti Apptt, Opposite Shreenathji Darshan Apptt, Ellorapark, Vadodara. 390023";
   const contactOptions = [
     { label: "Email", value: "hello@amirashx.com", href: "mailto:hello@amirashx.com", icon: Mail },
     { label: "Phone", value: "+91-7738856746", href: "tel:+917738856746", icon: Phone },
-    { label: "Location", value: "Vadodara, Gujarat", icon: MapPin },
+    { label: "Office address", value: officeAddress, icon: MapPin },
   ];
+
+  const handleInquirySubmit = async (event) => {
+    event.preventDefault();
+
+    const emailJsServiceId = (import.meta.env.VITE_EMAILJS_SERVICE_ID || "").trim();
+    const emailJsTemplateId = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "").trim();
+    const emailJsPublicKey = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "").trim();
+    if (!emailJsServiceId || !emailJsTemplateId || !emailJsPublicKey) {
+      setSubmissionStatus({
+        type: "error",
+        message: "Email delivery is not configured yet.",
+      });
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const form = event.currentTarget;
+    setSubmissionStatus({ type: "sending", message: "Sending your inquiry..." });
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
+    try {
+      let response;
+      try {
+        response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            service_id: emailJsServiceId,
+            template_id: emailJsTemplateId,
+            user_id: emailJsPublicKey,
+            template_params: {
+              name,
+              email,
+              phone,
+              message,
+              subject: `Website inquiry from ${name}`,
+            },
+          }),
+          signal: controller.signal,
+        });
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          throw new Error("The request timed out, and we couldn't confirm delivery.");
+        }
+        if (error instanceof TypeError) {
+          throw new Error("We couldn't connect to the email service.");
+        }
+        throw error;
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+
+      if (response.status === 429) {
+        throw new Error("The email service is busy. Please wait a moment before trying again.");
+      }
+      if (response.status >= 500) {
+        throw new Error("The email service is temporarily unavailable.");
+      }
+      if (!response.ok) {
+        throw new Error("The email service rejected the inquiry. Please check its configuration.");
+      }
+
+      form.reset();
+      setSubmissionStatus({
+        type: "success",
+        message: "Thank you. Your inquiry has been sent to AmirashX.",
+      });
+    } catch (error) {
+      setSubmissionStatus({
+        type: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : "We couldn't send your inquiry. Please try again.",
+      });
+    }
+  };
 
   return (
     <>
@@ -805,33 +939,102 @@ function ContactPage() {
           { label: "Call Us", href: "tel:+917738856746" },
         ]}
       />
-      <section className="document-section section-pale" id="contact-details">
-        <div className="section-wrap">
-          <Eyebrow>Get in Touch</Eyebrow>
-          <h2>Contact AmirashX</h2>
-          <div className="contact-details-grid">
-            {contactOptions.map(({ label, value, href, icon: Icon }) => {
-              const content = (
-                <>
-                  <span className="contact-details-icon"><Icon size={21} aria-hidden="true" /></span>
-                  <span className="contact-details-copy">
-                    <span>{label}</span>
-                    <strong>{value}</strong>
-                  </span>
-                  {href && <ArrowUpRight size={17} aria-hidden="true" />}
-                </>
-              );
+      <section className="document-section section-pale contact-inquiry-section" id="contact-details">
+        <div className="section-wrap contact-inquiry-layout">
+          <aside className="contact-details-panel" aria-labelledby="contact-details-heading">
+            <Eyebrow>Get in Touch</Eyebrow>
+            <h2 id="contact-details-heading">Contact AmirashX</h2>
+            <div className="contact-details-grid">
+              {contactOptions.map(({ label, value, href, icon: Icon }) => {
+                const content = (
+                  <>
+                    <span className="contact-details-icon"><Icon size={21} aria-hidden="true" /></span>
+                    <span className="contact-details-copy">
+                      <span>{label}</span>
+                      <strong>{value}</strong>
+                    </span>
+                    {href && <ArrowUpRight size={17} aria-hidden="true" />}
+                  </>
+                );
 
-              return href ? (
-                <a className="contact-details-card" href={href} key={label}>
-                  {content}
-                </a>
-              ) : (
-                <div className="contact-details-card" key={label}>
-                  {content}
-                </div>
-              );
-            })}
+                return href ? (
+                  <a className="contact-details-card" href={href} key={label}>
+                    {content}
+                  </a>
+                ) : (
+                  <div className="contact-details-card" key={label}>
+                    {content}
+                  </div>
+                );
+              })}
+            </div>
+            <a
+              className="contact-social-link"
+              href="https://www.linkedin.com/company/amirashx/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="contact-details-icon">
+                <Linkedin size={19} aria-hidden="true" />
+              </span>
+              https://www.linkedin.com/company/amirashx/
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </aside>
+          <div className="contact-inquiry-panel">
+            <Eyebrow>Business Inquiries</Eyebrow>
+            <h2>Have a Question? Send Us an Inquiry.</h2>
+            <form className="contact-form" onSubmit={handleInquirySubmit}>
+              <div className="contact-form-grid">
+                <label className="contact-form-field">
+                  <span>Your name</span>
+                  <input autoComplete="name" name="name" required />
+                </label>
+                <label className="contact-form-field">
+                  <span>Email address</span>
+                  <input autoComplete="email" name="email" required type="email" />
+                </label>
+                <label className="contact-form-field contact-form-phone">
+                  <span>Phone number</span>
+                  <input autoComplete="tel" name="phone" required type="tel" />
+                </label>
+                <label className="contact-form-field contact-form-message">
+                  <span>Your inquiry</span>
+                  <textarea name="message" required rows="5" />
+                </label>
+              </div>
+              <div className="contact-form-actions">
+                <p className="contact-form-note">
+                  Your inquiry will be sent to hello@amirashx.com.
+                </p>
+                <button
+                  className="button button-orange"
+                  type="submit"
+                  disabled={submissionStatus.type === "sending"}
+                >
+                  {submissionStatus.type === "sending" ? "Sending..." : "Submit Inquiry"}
+                  {submissionStatus.type !== "sending" && (
+                    <ArrowRight size={16} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+            </form>
+            {submissionStatus.type !== "idle" && (
+              <div
+                className="contact-form-result"
+                data-status={submissionStatus.type}
+                role={submissionStatus.type === "error" ? "alert" : "status"}
+                aria-live={submissionStatus.type === "error" ? "assertive" : "polite"}
+              >
+                {submissionStatus.message}
+                {submissionStatus.type === "error" && (
+                  <>
+                    {" "}
+                    <a href="mailto:hello@amirashx.com">Email us directly</a>.
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -846,6 +1049,28 @@ function ServicesPage() {
     "Provide clear proposals and quotations in Indian rupees.",
     "Coordinate sourcing and implementation.",
     "Support your IT environment as your requirements evolve.",
+  ];
+  const serviceFAQs = [
+    {
+      question: "Do you work with companies that already have an IT person?",
+      answer:
+        "Yes. We work alongside in-house IT staff and take on what one person cannot cover, such as security, cloud projects and backup.",
+    },
+    {
+      question: "Which brands do you work with?",
+      answer:
+        "We recommend brands and technologies that fit your business requirements, rather than pushing a particular product or brand.",
+    },
+    {
+      question: "Can we start with just one project?",
+      answer:
+        "Yes. You can engage us for one specific requirement or project and add services as your needs grow.",
+    },
+    {
+      question: "How do you charge?",
+      answer:
+        "Our charges depend on the scope of work. After understanding your requirements, we provide a clear proposal and quotation in Indian rupees.",
+    },
   ];
 
   return (
@@ -880,6 +1105,25 @@ function ServicesPage() {
               IT environment, we help you identify, implement and manage the right solutions.
             </p>
           </div>
+          <div className="service-flow" role="group" aria-label="Explore our five connected IT service areas">
+            <ol className="service-flow-list">
+              {services.map(({ title, icon: Icon }, index) => (
+                <li className="service-flow-item" key={title}>
+                  <a href={`/services#service-${serviceDetails[index].id}`}>
+                    <span className="service-flow-icon">
+                      <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                    </span>
+                    <span className="service-flow-number">0{index + 1}</span>
+                    <span className="service-flow-title">{title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p className="service-flow-caption">
+              <span aria-hidden="true" />
+              Five connected service areas. One point of contact.
+            </p>
+          </div>
         </div>
       </section>
       <section className="service-details section-pale" id="service-areas">
@@ -894,6 +1138,14 @@ function ServicesPage() {
               <div className="service-detail-heading">
                 <h2>{service.title}</h2>
                 <h3>{service.tagline}</h3>
+                <figure className="service-detail-art" aria-hidden="true">
+                  <img
+                    src={`/service-${service.id}.svg`}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
               </div>
               <div className="service-detail-content">
                 {service.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -935,29 +1187,35 @@ function ServicesPage() {
           </p>
         </div>
       </section>
-      <section className="document-section section-pale">
-        <div className="section-wrap document-copy">
-          <Eyebrow>Not Just Products. Complete Solutions.</Eyebrow>
-          <h2>The Right Technology, Without the Unnecessary Complexity</h2>
-          <p>AmirashX is a solutions and services company, not a hardware shop.</p>
-          <p>We don't push products or recommend technology simply because a particular brand is available.</p>
-          <p>
-            We first understand your requirements and then identify the appropriate combination
-            of services, hardware and software needed to address them.
-          </p>
-          <p>
-            When a project requires laptops, firewalls, switches, software licences or other
-            infrastructure components, we source them and include them in one clear project
-            quotation.
-          </p>
-          <p>
-            Our focus remains on the solution, its implementation and the support your business
-            needs beyond the initial setup.
-          </p>
-          <h3 className="document-subheading">Our Approach:</h3>
-          <ol className="solutions-steps">
-            {approachSteps.map((step) => <li key={step}>{step}</li>)}
-          </ol>
+      <section className="document-section solutions-overview section-pale">
+        <div className="section-wrap solutions-layout">
+          <div className="solutions-copy">
+            <Eyebrow>Not Just Products. Complete Solutions.</Eyebrow>
+            <h2>The Right Technology, Without the Unnecessary Complexity</h2>
+            <h3 className="solutions-subheading">
+              AmirashX is a solutions and services company, not a hardware shop.
+            </h3>
+            <p>We don't push products or recommend technology simply because a particular brand is available.</p>
+            <p>
+              We first understand your requirements and then identify the appropriate combination
+              of services, hardware and software needed to address them.
+            </p>
+            <p>
+              When a project requires laptops, firewalls, switches, software licences or other
+              infrastructure components, we source them and include them in one clear project
+              quotation.
+            </p>
+            <p>
+              Our focus remains on the solution, its implementation and the support your business
+              needs beyond the initial setup.
+            </p>
+          </div>
+          <aside className="solutions-approach-card" aria-label="Our Approach">
+            <Eyebrow>Our Approach</Eyebrow>
+            <ol className="solutions-steps">
+              {approachSteps.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </aside>
         </div>
       </section>
       <DocumentCTA
@@ -968,6 +1226,23 @@ function ServicesPage() {
         ]}
         buttonText="Get in Touch"
       />
+      <section className="service-faq-section section-white">
+        <div className="section-wrap service-faq-layout">
+          <div className="service-faq-intro">
+            <Eyebrow>Questions We Often Hear</Eyebrow>
+            <h2>Before You Get in Touch</h2>
+            <p>Straight answers to what business owners usually ask us first.</p>
+          </div>
+          <div className="service-faq-list">
+            {serviceFAQs.map(({ question, answer }, index) => (
+              <details className="service-faq-item" key={question} open={index === 0}>
+                <summary>{question}</summary>
+                <p className="service-faq-answer">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
@@ -979,8 +1254,7 @@ function Footer({ activePage = "home" }) {
         <div className="footer-main">
           <div className="footer-about">
             <a className="footer-brand" href={activePage === "home" ? "#home" : "/"}>
-              <img src="/logo-icon.png" alt="AmirashX shield logo" />
-              <span><strong>AmirashX</strong><small>Technology partner you can rely on!</small></span>
+              <img src="/logo-full.png" alt="AmirashX - IT Solutions you can count on!" />
             </a>
           </div>
           <div className="footer-column">
