@@ -474,9 +474,11 @@ p {
   left: 0;
 }
 
-.orbit-node:hover {
-  border-color: rgba(243, 148, 39, 0.72);
-  box-shadow: 0 8px 24px rgba(3, 32, 27, 0.22);
+@media (hover: hover) and (pointer: fine) {
+  .orbit-node:hover {
+    border-color: rgba(243, 148, 39, 0.72);
+    box-shadow: 0 8px 24px rgba(3, 32, 27, 0.22);
+  }
 }
 
 .orbit-node:focus-visible {
@@ -1215,6 +1217,16 @@ p {
 @media (max-width: 900px) {
   html {
     scroll-padding-top: 67px;
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .whatsapp.is-hero-visible {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .site-header {
