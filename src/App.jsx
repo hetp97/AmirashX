@@ -353,6 +353,50 @@ function StackPreview() {
           </button>
         ))}
       </div>
+      <div
+        className="mobile-orbit-stage"
+        role="group"
+        aria-label="Five connected IT service layers around your business"
+        onFocusCapture={() => setHasFocus(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+        }}
+      >
+        <div className="mobile-orbit-hub">
+          <span className="mobile-orbit-core" aria-hidden="true">
+            <Building2 size={26} strokeWidth={1.6} />
+          </span>
+          <span className="mobile-orbit-hub-copy">
+            <small>AT THE CENTER</small>
+            <strong>YOUR BUSINESS</strong>
+            <span>Five connected service layers</span>
+          </span>
+        </div>
+        <div className="mobile-orbit-list" role="group" aria-label="Choose a service layer">
+          <span className="mobile-orbit-track" aria-hidden="true">
+            <span style={{ top: `${active * 25}%` }} />
+          </span>
+          {services.map(({ title, graphTitle, short, icon: Icon }, index) => (
+            <button
+              className={`mobile-orbit-node${active === index ? " active" : ""}`}
+              key={title}
+              type="button"
+              onClick={() => setActive(index)}
+              aria-pressed={active === index}
+              aria-label={`Layer 0${index + 1}: ${title}. ${short}`}
+            >
+              <span className="mobile-orbit-index">0{index + 1}</span>
+              <span className="mobile-orbit-icon">
+                <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+              </span>
+              <span className="mobile-orbit-copy">
+                <small>LAYER 0{index + 1}</small>
+                <strong>{graphTitle}</strong>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
       <p className="active-layer">
         <span /> Layer 0{active + 1} — {services[active].title}
       </p>
