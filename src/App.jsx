@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BadgeIndianRupee,
   Building2,
+  Check,
   ChevronRight,
   Cloud,
   GraduationCap,
@@ -240,11 +241,7 @@ function Eyebrow({ children, light = false }) {
 
 function Header({ activePage = "home" }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const contactHref = activePage === "home"
-    ? "#contact"
-    : activePage === "contact"
-      ? "#contact-details"
-      : "/contact";
+  const contactHref = activePage === "contact" ? "#contact-details" : "/contact";
   const links = [
     { label: "Home", href: activePage === "home" ? "#home" : "/", page: "home" },
     { label: "Services", href: "/services", page: "services" },
@@ -412,8 +409,15 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-inner">
         <div className="hero-copy">
-          <p className="hero-tagline">Technology partner you can rely on!</p>
-          <Eyebrow light>Business IT Solutions | Vadodara & Gujarat</Eyebrow>
+          <p className="hero-partner-badge">
+            <span className="hero-partner-check">
+              <Check size={13} strokeWidth={2.5} aria-hidden="true" />
+            </span>
+            <span>Technology partner you can rely on!</span>
+          </p>
+          <p className="eyebrow eyebrow-light hero-location-label">
+            Business IT Solutions | Vadodara &amp; Gujarat
+          </p>
           <h1>
             Your Business IT:
             <span>Planned, Secured</span>
@@ -448,7 +452,7 @@ function Services() {
       <div className="section-wrap">
         <div className="section-intro services-intro">
           <div>
-            <Eyebrow><span className="services-stack-highlight">The AmirashX Stack</span></Eyebrow>
+            <Eyebrow>The AmirashX Stack</Eyebrow>
             <h2>Five Layers. One Point of IT Contact for You!</h2>
           </div>
           <p>
@@ -881,22 +885,28 @@ function ContactPage() {
   const handleInquirySubmit = async (event) => {
     event.preventDefault();
 
-    const emailJsServiceId = (import.meta.env.VITE_EMAILJS_SERVICE_ID || "").trim();
-    const emailJsTemplateId = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "").trim();
-    const emailJsPublicKey = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "").trim();
-    if (!emailJsServiceId || !emailJsTemplateId || !emailJsPublicKey) {
-      setSubmissionStatus({
-        type: "error",
-        message: "Email delivery is not configured yet.",
-      });
-      return;
-    }
-
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const phone = String(formData.get("phone") || "").trim();
     const message = String(formData.get("message") || "").trim();
+    const emailJsServiceId = (import.meta.env.VITE_EMAILJS_SERVICE_ID || "").trim();
+    const emailJsTemplateId = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "").trim();
+    const emailJsPublicKey = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "").trim();
+    if (!emailJsServiceId || !emailJsTemplateId || !emailJsPublicKey) {
+      setSubmissionStatus({
+        type: "activation",
+        message:
+          "Online email delivery isn't configured. You can send this inquiry from your email app instead.",
+        mailto: `mailto:hello@amirashx.com?subject=${encodeURIComponent(
+          `Website inquiry from ${name}`,
+        )}&body=${encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nInquiry:\n${message}`,
+        )}`,
+      });
+      return;
+    }
+
     const form = event.currentTarget;
     setSubmissionStatus({ type: "sending", message: "Sending your inquiry..." });
 
@@ -1014,7 +1024,9 @@ function ContactPage() {
               <span className="contact-details-icon">
                 <Linkedin size={19} aria-hidden="true" />
               </span>
-              https://www.linkedin.com/company/amirashx/
+              <span className="contact-social-url">
+                https://www.linkedin.com/company/amirashx/
+              </span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </aside>
@@ -1064,10 +1076,12 @@ function ContactPage() {
                 aria-live={submissionStatus.type === "error" ? "assertive" : "polite"}
               >
                 {submissionStatus.message}
-                {submissionStatus.type === "error" && (
+                {(submissionStatus.type === "error" || submissionStatus.type === "activation") && (
                   <>
                     {" "}
-                    <a href="mailto:hello@amirashx.com">Email us directly</a>.
+                    <a href={submissionStatus.mailto || "mailto:hello@amirashx.com"}>
+                      {submissionStatus.mailto ? "Open your email app" : "Email us directly"}
+                    </a>.
                   </>
                 )}
               </div>
