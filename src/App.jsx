@@ -25,7 +25,7 @@ import {
 const services = [
   {
     title: "Business Email & Workspace",
-    graphTitle: "Business Email & Workspace",
+    graphTitle: "Email & Workspace",
     short: "Microsoft 365 · Google Workspace",
     description:
       "Set up and manage professional business email, Microsoft 365, Google Workspace and Zoho Workplace.",
@@ -33,7 +33,7 @@ const services = [
   },
   {
     title: "Cloud Servers, Hosting & Backup",
-    graphTitle: "Cloud Servers, Hosting & Backup",
+    graphTitle: "Cloud & Backup",
     short: "Azure · AWS · Tally on Cloud",
     description:
       "Move your business applications and infrastructure to the cloud with hosting, backup and cost management solutions.",
@@ -41,7 +41,7 @@ const services = [
   },
   {
     title: "Network, Wi-Fi & Firewall",
-    graphTitle: "Network, Wi-Fi & Firewall",
+    graphTitle: "Network & Wi-Fi",
     short: "Office & plant connectivity",
     description:
       "Build secure and reliable connectivity across your offices, plants, branches and remote teams.",
@@ -49,7 +49,7 @@ const services = [
   },
   {
     title: "Cybersecurity & Data Protection",
-    graphTitle: "Cybersecurity & Data Protection",
+    graphTitle: "Cybersecurity",
     short: "Endpoint · Email · Recovery",
     description:
       "Protect your business systems, information and users with practical security and data protection solutions.",
@@ -57,20 +57,12 @@ const services = [
   },
   {
     title: "Managed IT Support & AMC",
-    graphTitle: "Managed IT Support & AMC",
+    graphTitle: "IT Support & AMC",
     short: "Helpdesk · On-site · Monitoring",
     description:
       "Keep your technology running smoothly with ongoing IT support, monitoring, maintenance and annual maintenance contracts.",
     icon: Headphones,
   },
-];
-
-const ecosystemPaths = [
-  { path: "M 250 210 C 200 175 130 40 200 45", x: 200, y: 45 },
-  { path: "M 250 210 C 310 180 360 100 300 110", x: 300, y: 110 },
-  { path: "M 250 210 C 200 220 140 228 200 228", x: 200, y: 228 },
-  { path: "M 250 210 C 310 240 360 295 300 295", x: 300, y: 295 },
-  { path: "M 250 210 C 250 265 250 310 250 344", x: 250, y: 344 },
 ];
 
 const approaches = [
@@ -257,6 +249,7 @@ function Header({ activePage = "home" }) {
     { label: "Home", href: activePage === "home" ? "#home" : "/", page: "home" },
     { label: "Services", href: "/services", page: "services" },
     { label: "About Us", href: "/about", page: "about" },
+    { label: "Blogs", href: "/blogs", page: "blogs" },
     { label: "Contact Us", href: contactHref, page: "contact" },
   ];
 
@@ -304,71 +297,58 @@ function Header({ activePage = "home" }) {
 
 function StackPreview() {
   const [active, setActive] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const isPaused = isHovered || hasFocus;
+
+  useEffect(() => {
+    if (isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const timerId = window.setTimeout(() => {
+      setActive((current) => (current + 1) % services.length);
+    }, 2600);
+
+    return () => window.clearTimeout(timerId);
+  }, [active, isPaused]);
 
   return (
     <div className="stack-preview">
-      <div className="ecosystem-canvas">
-        <svg
-          className="ecosystem-wires"
-          viewBox="0 0 500 420"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <circle className="ecosystem-orbit orbit-outer" cx="250" cy="210" r="142" />
-          <circle className="ecosystem-orbit orbit-inner" cx="250" cy="210" r="111" />
-          <circle className="ecosystem-orbit orbit-core" cx="250" cy="210" r="75" />
-          <g className="ecosystem-links">
-            {ecosystemPaths.map(({ path }, index) => (
-              <path className="ecosystem-wire" d={path} key={`wire-${index}`} />
-            ))}
-          </g>
-          <g>
-            {ecosystemPaths.map(({ path }, index) => (
-              <path
-                className={`ecosystem-flow${active === index ? " is-active" : ""}`}
-                d={path}
-                key={`flow-${index}`}
-              />
-            ))}
-          </g>
-          <g className="ecosystem-beacons">
-            {ecosystemPaths.map(({ x, y }, index) => (
-              <circle
-                className={active === index ? "beacon is-active" : "beacon"}
-                cx={x}
-                cy={y}
-                key={`beacon-${index}`}
-                r="3"
-              />
-            ))}
-          </g>
-        </svg>
-        <div className="ecosystem-core">
-          <span className="core-orbit core-orbit-wide" />
-          <span className="core-orbit core-orbit-close" />
-          <span className="core-badge">
-            <img src="/logo-icon.png" alt="" />
+      <div
+        className="orbit-stage"
+        role="group"
+        aria-label="The AmirashX orbit: five connected IT service layers around your business"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocusCapture={() => setHasFocus(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+        }}
+      >
+        <span className="orbit-ring orbit-ring-outer" aria-hidden="true" />
+        <span className="orbit-ring orbit-ring-inner" aria-hidden="true" />
+        <span className="orbit-center" aria-hidden="true">
+          <span className="orbit-center-icon">
+            <Building2 size={24} strokeWidth={1.6} />
           </span>
-          <span className="core-brand">AmirashX</span>
-          <span className="core-caption">BUSINESS IT HUB</span>
-        </div>
+          <strong>YOUR BUSINESS</strong>
+          <small>AT THE CENTER</small>
+        </span>
         {services.map(({ title, graphTitle, short, icon: Icon }, index) => (
           <button
-            className={`ecosystem-node node-${index + 1}${active === index ? " active" : ""}`}
+            className={`orbit-node orbit-node-${index + 1}${active === index ? " active" : ""}`}
             key={title}
             type="button"
             onClick={() => setActive(index)}
             aria-pressed={active === index}
             aria-label={`Layer 0${index + 1}: ${title}. ${short}`}
           >
-            <span className="ecosystem-icon"><Icon size={18} strokeWidth={1.7} /></span>
-            <span className="ecosystem-copy">
-              <small className="ecosystem-layer">LAYER 0{index + 1}</small>
+            <span className="orbit-node-icon">
+              <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+            </span>
+            <span className="orbit-node-copy">
+              <small>LAYER 0{index + 1}</small>
               <strong>{graphTitle}</strong>
               <span>{short}</span>
-            </span>
-            <span className="ecosystem-check" aria-hidden="true">
-              <ArrowUpRight size={14} strokeWidth={1.8} />
             </span>
           </button>
         ))}
@@ -825,6 +805,19 @@ function AboutPage() {
         buttonText="Get in Touch"
       />
     </>
+  );
+}
+
+function BlogsPage() {
+  return (
+    <PageHero
+      eyebrow="Blogs"
+      title="Blogs Will Be Added Soon"
+      paragraphs={[
+        "We're preparing practical insights and updates about business technology. Please check back soon.",
+      ]}
+      actions={[{ label: "Explore Our Services", href: "/services" }]}
+    />
   );
 }
 
@@ -1315,7 +1308,9 @@ export default function App() {
       ? "services"
       : path === "/contact"
         ? "contact"
-        : "home";
+        : path === "/blogs"
+          ? "blogs"
+          : "home";
 
   const handleInternalNavigation = (event) => {
     if (
@@ -1360,6 +1355,7 @@ export default function App() {
       about: "Business Technology, Built Around Your Needs | AmirashX",
       services: "Complete IT Solutions for Growing Businesses | AmirashX",
       contact: "Contact AmirashX | Business IT Solutions",
+      blogs: "Blogs Coming Soon | AmirashX",
     };
     document.title = titles[activePage];
 
@@ -1385,6 +1381,8 @@ export default function App() {
           <ServicesPage />
         ) : activePage === "contact" ? (
           <ContactPage />
+        ) : activePage === "blogs" ? (
+          <BlogsPage />
         ) : (
           <>
             <Hero />
