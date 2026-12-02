@@ -1578,6 +1578,18 @@ p {
 }
 
 @media (max-width: 680px) {
+  .hero-inner {
+    gap: 32px;
+  }
+
+  .hero-copy {
+    order: 2;
+  }
+
+  .stack-preview {
+    order: 1;
+  }
+
   .hero-copy > .eyebrow {
     padding: 7px 10px;
     font-size: 10px;
