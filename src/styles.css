@@ -1219,6 +1219,12 @@ p {
     scroll-padding-top: 67px;
   }
 
+  .whatsapp.is-hero-visible {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .hero::before {
     display: none;
   }
@@ -1572,6 +1578,10 @@ p {
 }
 
 @media (max-width: 680px) {
+  .hero-inner {
+    gap: 35px;
+  }
+
   .hero-copy > .eyebrow {
     padding: 7px 10px;
     font-size: 10px;
@@ -1640,7 +1650,7 @@ p {
   }
 
   .orbit-node-2 {
-    top: 30%;
+    top: 1%;
     right: 0;
   }
 

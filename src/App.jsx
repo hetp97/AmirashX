@@ -1281,9 +1281,23 @@ function Footer({ activePage = "home" }) {
 }
 
 function WhatsAppButton() {
+  const [isHeroVisible, setIsHeroVisible] = useState(false);
+
+  useEffect(() => {
+    const hero = document.querySelector(".hero");
+    if (!hero) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsHeroVisible(entry.isIntersecting);
+    });
+
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <a
-      className="whatsapp"
+      className={`whatsapp${isHeroVisible ? " is-hero-visible" : ""}`}
       href="https://wa.me/917738856746"
       target="_blank"
       rel="noreferrer"
