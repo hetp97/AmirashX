@@ -1223,12 +1223,6 @@ p {
     display: none;
   }
 
-  .whatsapp.is-hero-visible {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-
   .site-header {
     height: 64px;
   }
@@ -1573,23 +1567,11 @@ p {
     width: 56px;
     height: 56px;
     right: 17px;
-    bottom: 16px;
+    bottom: 88px;
   }
 }
 
 @media (max-width: 680px) {
-  .hero-inner {
-    gap: 32px;
-  }
-
-  .hero-copy {
-    order: 2;
-  }
-
-  .stack-preview {
-    order: 1;
-  }
-
   .hero-copy > .eyebrow {
     padding: 7px 10px;
     font-size: 10px;
