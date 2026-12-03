@@ -544,28 +544,39 @@ function Industries() {
 
 function About() {
   return (
-    <section className="about section-white" id="about">
-      <div className="section-wrap about-inner">
-        <div className="about-visual">
-          <img
-            src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1100&q=85"
-            alt="Enterprise IT leadership strategy session"
-          />
-          <div className="experience-badge">
-            <strong>8+ Years</strong>
-            <span>Fortune 500 Experience</span>
-          </div>
-        </div>
-        <div className="about-copy">
+    <section className="about home-about section-pale" id="about">
+      <div className="section-wrap about-inner home-about-inner">
+        <div className="home-about-overview">
           <Eyebrow>The Experience Behind AmirashX</Eyebrow>
           <h2>Built on Enterprise Experience, Focused on Your Business!</h2>
-          <p>
+          <ul className="home-about-metrics" aria-label="Founder experience highlights">
+            <li>
+              <strong>8+</strong>
+              <span>Years with Fortune 500 companies</span>
+            </li>
+            <li>
+              <strong>$50M</strong>
+              <span>Distribution portfolio at Ingram Micro</span>
+            </li>
+            <li>
+              <strong>B2B</strong>
+              <span>Enterprise sales at American Express</span>
+            </li>
+          </ul>
+        </div>
+        <div className="about-copy">
+          <p className="about-lead">
             AmirashX brings together hands-on business understanding and experience gained
-            across leading organisations. Our founder brings over 8 years of experience with
-            Fortune 500 companies, including managing a $50M distribution portfolio at Ingram
-            Micro and working in B2B enterprise sales at American Express. That experience
-            shapes how we approach technology: understand the business first, recommend
-            thoughtfully and take responsibility for getting things right.
+            across leading organisations.
+          </p>
+          <p>
+            Our founder brings over 8 years of experience with Fortune 500 companies, including
+            managing a $50M distribution portfolio at Ingram Micro and working in B2B enterprise
+            sales at American Express.
+          </p>
+          <p>
+            That experience shapes how we approach technology: understand the business first,
+            recommend thoughtfully and take responsibility for getting things right.
           </p>
           <ArrowLink href="/about">Get to Know Us</ArrowLink>
         </div>
