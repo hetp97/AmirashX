@@ -246,7 +246,6 @@ function Header({ activePage = "home" }) {
     { label: "Home", href: activePage === "home" ? "#home" : "/", page: "home" },
     { label: "Services", href: "/services", page: "services" },
     { label: "About Us", href: "/about", page: "about" },
-    { label: "Blogs", href: "/blogs", page: "blogs" },
     { label: "Contact Us", href: contactHref, page: "contact" },
   ];
 
@@ -867,19 +866,6 @@ function AboutPage() {
   );
 }
 
-function BlogsPage() {
-  return (
-    <PageHero
-      eyebrow="Blogs"
-      title="Blogs Will Be Added Soon"
-      paragraphs={[
-        "We're preparing practical insights and updates about business technology. Please check back soon.",
-      ]}
-      actions={[{ label: "Explore Our Services", href: "/services" }]}
-    />
-  );
-}
-
 function ContactPage() {
   const [submissionStatus, setSubmissionStatus] = useState({
     type: "idle",
@@ -1391,9 +1377,7 @@ export default function App() {
       ? "services"
       : path === "/contact"
         ? "contact"
-        : path === "/blogs"
-          ? "blogs"
-          : "home";
+        : "home";
 
   const handleInternalNavigation = (event) => {
     if (
@@ -1438,7 +1422,6 @@ export default function App() {
       about: "Business Technology, Built Around Your Needs | AmirashX",
       services: "Complete IT Solutions for Growing Businesses | AmirashX",
       contact: "Contact AmirashX | Business IT Solutions",
-      blogs: "Blogs Coming Soon | AmirashX",
     };
     document.title = titles[activePage];
 
@@ -1464,8 +1447,6 @@ export default function App() {
           <ServicesPage />
         ) : activePage === "contact" ? (
           <ContactPage />
-        ) : activePage === "blogs" ? (
-          <BlogsPage />
         ) : (
           <>
             <Hero />
