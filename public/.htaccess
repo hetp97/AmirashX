@@ -1,8 +1,21 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^amirashx\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.amirashx.com/$1 [R=301,L,NE]
+
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+
+  RewriteRule ^business-consulting-services/?$ https://www.amirashx.com/services [R=301,L]
+  RewriteRule ^about-founder-led-management-consulting/?$ https://www.amirashx.com/about [R=301,L]
+  RewriteRule ^from-indian-rupee350-crore-portfolios-to-d2c-founder-why-i-started-amirashx/?$ https://www.amirashx.com/about [R=301,L]
+  RewriteRule ^(the-supply-chain-audit-that-takes-one-afternoon|5-management-consulting-trends-shaping-the-2026-business-landscape|navigating-the-supercycle-scaling-manufacturing-in-gujarats-2026-economy|winning-the-dollar100-billion-opportunity-a-strategic-guide-to-indias-d2c-explosion|the-diwali-inventory-and-cash-flow-plan-d2c-brands-need-to-start-by-august|i-ran-the-bcg-matrix-on-a-founders-product-line-here-is-what-we-cut)/?$ - [G,L]
+
+  RewriteRule ^(services|about|contact)/?$ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
 </IfModule>

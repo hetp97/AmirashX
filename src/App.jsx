@@ -226,6 +226,12 @@ const serviceDetails = [
   },
 ];
 
+const businessAddress =
+  "SB-3, Suraj Moti Apptt, Opposite Shreenathji Darshan Apptt, Ellorapark, Vadodara, Gujarat 390023";
+const businessMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  businessAddress,
+)}`;
+
 function ArrowLink({ children, href, light = false }) {
   return (
     <a className={`arrow-link${light ? " arrow-link-light" : ""}`} href={href}>
@@ -871,12 +877,10 @@ function ContactPage() {
     type: "idle",
     message: "",
   });
-  const officeAddress =
-    "SB-3, Suraj Moti Apptt, Opposite Shreenathji Darshan Apptt, Ellorapark, Vadodara. 390023";
   const contactOptions = [
     { label: "Email", value: "hello@amirashx.com", href: "mailto:hello@amirashx.com", icon: Mail },
     { label: "Phone", value: "+91-7738856746", href: "tel:+917738856746", icon: Phone },
-    { label: "Office address", value: officeAddress, icon: MapPin },
+    { label: "Office address", value: businessAddress, href: businessMapsUrl, icon: MapPin },
   ];
 
   const handleInquirySubmit = async (event) => {
@@ -1120,9 +1124,25 @@ function ServicesPage() {
         "Our charges depend on the scope of work. After understanding your requirements, we provide a clear proposal and quotation in Indian rupees.",
     },
   ];
+  const faqStructuredData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: serviceFAQs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  });
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: faqStructuredData }}
+      />
       <PageHero
         eyebrow="Our Services"
         title="Complete IT Solutions for Growing Businesses."
@@ -1417,13 +1437,36 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const titles = {
-      home: "Business IT Solutions in Vadodara & Gujarat | AmirashX",
-      about: "Business Technology, Built Around Your Needs | AmirashX",
-      services: "Complete IT Solutions for Growing Businesses | AmirashX",
-      contact: "Contact AmirashX | Business IT Solutions",
+    const seo = {
+      home: {
+        title: "Business IT Solutions in Vadodara & Gujarat | AmirashX",
+        description:
+          "Business IT solutions in Vadodara and Gujarat: cloud, business email, cybersecurity, networking and managed IT support for growing businesses.",
+      },
+      about: {
+        title: "About AmirashX | Business IT Solutions in Vadodara",
+        description:
+          "Learn how AmirashX helps growing businesses across Vadodara and Gujarat plan, secure and manage practical business IT.",
+      },
+      services: {
+        title: "Business IT Services in Vadodara & Gujarat | AmirashX",
+        description:
+          "Explore business email, cloud servers, networking, cybersecurity and managed IT support from AmirashX in Vadodara and Gujarat.",
+      },
+      contact: {
+        title: "Contact AmirashX | IT Support in Vadodara & Gujarat",
+        description:
+          "Contact AmirashX in Vadodara for business IT services, cloud, networking, cybersecurity and ongoing IT support across Gujarat.",
+      },
     };
-    document.title = titles[activePage];
+    document.title = seo[activePage].title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", seo[activePage].description);
+    const canonicalPath = activePage === "home" ? "/" : `/${activePage}`;
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", `https://www.amirashx.com${canonicalPath}`);
 
     const hashIndex = currentLocation.indexOf("#");
     const anchor = hashIndex < 0 ? "" : decodeURIComponent(currentLocation.slice(hashIndex + 1));

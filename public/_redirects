@@ -1,1 +1,10 @@
-/* /index.html 200
+https://amirashx.com/* https://www.amirashx.com/:splat 301!
+/business-consulting-services /services 301
+/about-founder-led-management-consulting /about 301
+/from-indian-rupee350-crore-portfolios-to-d2c-founder-why-i-started-amirashx /about 301
+/services /index.html 200
+/services/ /index.html 200
+/about /index.html 200
+/about/ /index.html 200
+/contact /index.html 200
+/contact/ /index.html 200

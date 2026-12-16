@@ -1,0 +1,18 @@
+# AmirashX
+
+> AmirashX helps growing businesses plan, implement, secure, and manage business IT.
+
+AmirashX is based in Vadodara, Gujarat, India, and supports businesses across Gujarat.
+
+## Website
+
+- [Home](https://www.amirashx.com/): Business IT solutions for growing businesses.
+- [Services](https://www.amirashx.com/services): Business email, cloud, networking, cybersecurity, and managed IT support.
+- [About](https://www.amirashx.com/about): Company approach, founder experience, and service areas.
+- [Contact](https://www.amirashx.com/contact): Contact details and business inquiry form.
+
+## Contact
+
+- Email: hello@amirashx.com
+- Phone: +91-7738856746
+- Location: Vadodara, Gujarat, India

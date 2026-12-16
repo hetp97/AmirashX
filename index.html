@@ -6,9 +6,57 @@
     <meta name="theme-color" content="#063d34" />
     <meta
       name="description"
-      content="Business IT solutions in Vadodara and Gujarat. Cloud, cybersecurity, networking and managed IT support from AmirashX."
+      content="Business IT solutions in Vadodara and Gujarat: cloud, business email, cybersecurity, networking and managed IT support for growing businesses."
     />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href="https://www.amirashx.com/" />
     <title>Business IT Solutions in Vadodara & Gujarat | AmirashX</title>
+    <script>
+      const canonicalPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+      if (["/services", "/about", "/contact"].includes(canonicalPath)) {
+        document.querySelector('link[rel="canonical"]').href =
+          `https://www.amirashx.com${canonicalPath}`;
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "AmirashX",
+        "url": "https://www.amirashx.com/",
+        "logo": "https://www.amirashx.com/logo-full.png",
+        "image": "https://www.amirashx.com/logo-full.png",
+        "description": "Business IT solutions in Vadodara and Gujarat, including cloud, business email, cybersecurity, networking and managed IT support.",
+        "email": "hello@amirashx.com",
+        "telephone": "+91-7738856746",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "SB-3, Suraj Moti Apptt, Opposite Shreenathji Darshan Apptt, Ellorapark",
+          "addressLocality": "Vadodara",
+          "addressRegion": "Gujarat",
+          "postalCode": "390023",
+          "addressCountry": "IN"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Gujarat"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/amirashx/"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Business IT Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Email & Workspace" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud Servers, Hosting & Backup" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Network, Wi-Fi & Firewall" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cybersecurity & Data Protection" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Managed IT Support & AMC" } }
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
